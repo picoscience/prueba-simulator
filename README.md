@@ -81,3 +81,25 @@ Al enviar el formulario, se muestra un mensaje de éxito junto con un **código 
 pnpm install
 pnpm dev
 ```
+
+## 4. Plus – Backend con NestJS (Arquitectura desacoplada)
+
+Como mejora adicional, se implementó un **backend con NestJS** para reemplazar el uso de datos estáticos en el frontend.
+
+### Arquitectura
+
+- El frontend en Next.js deja de consumir el archivo JSON local.
+- Los productos financieros ahora se obtienen desde una API REST construida en NestJS.
+- El backend expone el siguiente endpoint: `/products`
+
+## Instalación y ejecución del backend (NestJS)
+
+Para ejecutar el backend del proyecto es necesario tener Node.js y pnpm instalados.
+
+### 1. Entrar a la carpeta del backend
+
+```bash
+cd backend
+npm install
+npm run start:dev
+```
