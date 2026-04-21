@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prueba Técnica: Simulador y Listador de Productos Financieros
 
-## Getting Started
+## Descripción
 
-First, run the development server:
+Aplicación Next.js que permite:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Listar productos financieros (cuentas de ahorro) con filtros.
+- Simular la rentabilidad de una inversión con validaciones y cálculo de interés.
+- Registrar la intención de apertura de cuenta con validación de recaptcha simulado.
+
+---
+
+## 1. Listar productos financieros
+
+- **Página:** `/products`
+- Muestra un listado de productos financieros cargados desde un archivo JSON local.
+- Permite filtrar por nombre o tipo mediante búsqueda en tiempo real con debounce.
+
+### Renderizado
+
+La página utiliza **ISR (Incremental Static Regeneration)** mediante la opción `revalidate`.
+
+Esto permite:
+
+- Servir una versión estática del listado de productos
+- Regenerar la página de forma periódica en segundo plano
+- Mantener un alto rendimiento sin sacrificar la actualización de datos
+
+### Justificación
+
+Se utiliza ISR porque los productos financieros:
+
+- Cambian con baja frecuencia
+- No requieren actualización en tiempo real
+- Se benefician del caching para mejorar el rendimiento de la aplicación
+
+## 2. Simular la rentabilidad
+
+- **Página:** `/simulator`
+- Formulario con monto inicial, aporte mensual y número de meses.
+- La tasa de interés de los productos se maneja como tasa mensual.
+
+### Modelo de cálculo
+
+El simulador utiliza interés compuesto con aportes periódicos al final de cada mes:
+
+- Fórmula iterativa:
+
+```
+Montoₙ₊₁ = Montoₙ × (1 + tasa) + c
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Donde:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Montoₙ: saldo del mes actual
+- tasa: tasa de interés mensual
+- c: aporte mensual
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 3. Registrar intención de apertura
 
-To learn more about Next.js, take a look at the following resources:
+- **Página:** `/onboarding`
+- Formulario con:
+  - Nombre completo
+  - Documento de identidad
+  - Correo electrónico
+  - Campo oculto para reCAPTCHA
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+El flujo de reCAPTCHA está integrado y requiere configuración mediante variables de entorno para su funcionamiento.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Al enviar el formulario, se muestra un mensaje de éxito junto con un **código de solicitud (UUID simulado)** que representa la confirmación del registro.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Instalación y ejecución
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Copiar las variables de entorno en el archivo `.env`
+
+```bash
+pnpm install
+pnpm dev
+```
