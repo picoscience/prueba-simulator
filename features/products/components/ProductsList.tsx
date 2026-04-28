@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Product } from "../types";
 import ProductsTable from "./ProductsTable";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 type ConfigValue = "" | "name" | "type";
 
@@ -15,12 +16,18 @@ const configList: { name: string; value: ConfigValue }[] = [
 
 interface ProductsListProps {
   products: Product[];
+  error: string | null;
 }
-export default function ProductsList({ products }: ProductsListProps) {
+export default function ProductsList({ products, error }: ProductsListProps) {
   const router = useRouter();
   const [searchItem, setSearchItem] = useState("");
   const [debounceSearch, setDebounceSearch] = useState("");
   const [selectedAttribute, setSelectedAttribute] = useState<ConfigValue>("");
+  useEffect(() => {
+    if (error) {
+      toast.error(error);
+    }
+  }, [error]);
   const handleSimulate = (product: Product) => {
     router.push(
       `/simulator?interestRate=${product.interestRate}&name=${encodeURIComponent(product.name)}`,

@@ -1,11 +1,16 @@
+import { httpClient } from "@/shared/services/httpClient";
 import { Product } from "../types";
+import { productsEndpoints } from "./endpoints";
 
-export async function getProducts(): Promise<Product[]> {
-  const res = await fetch("http://localhost:8000/products");
+export async function getProducts() {
+  try {
+    const { data } = await httpClient.get<Product[]>(
+      productsEndpoints.getAllProducts,
+    );
 
-  if (!res.ok) {
-    throw new Error("Error fetching products");
+    return { data, error: null };
+  } catch (error) {
+    console.error("Error fetching products:", error);
+    return { data: [], error: "Error fetching products" };
   }
-
-  return res.json();
 }
